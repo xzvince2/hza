@@ -73,10 +73,12 @@ public class ApocalypseEventManager {
         long dayTime = level.getDayTime();
         int currentDay = (int) (dayTime / 24000L);
 
+        boolean dayChanged = false;
         if (currentDay > data.lastDayTime) {
             data.daysElapsed += (currentDay - data.lastDayTime);
             data.lastDayTime = currentDay;
             data.setDirty();
+            dayChanged = true;
 
             if (HZAModConfig.announceNewDay.get()) {
                 broadcastDayTitle(level, data.daysElapsed + 1);
@@ -84,6 +86,7 @@ public class ApocalypseEventManager {
         }
 
         updateBloodMoonState(level, data, currentDay);
+        if (dayChanged) refreshEvolution(level, data);
         HordeManager.tick(level, data.bloodMoonActive, currentDay);
 
         spawnTickCounter++;
@@ -106,8 +109,8 @@ public class ApocalypseEventManager {
     private void updateBloodMoonState(ServerLevel level, ApocalypseSavedData data, int currentDay) {
         long timeOfDay = level.getDayTime() % 24000L;
         boolean night = timeOfDay >= 13000L && timeOfDay < 23000L;
-        boolean scheduledDay = data.daysElapsed > 0
-                && data.daysElapsed % HZAModConfig.bloodMoonIntervalDays.get() == 0
+        int displayDay = data.daysElapsed + 1;
+        boolean scheduledDay = displayDay % HZAModConfig.bloodMoonIntervalDays.get() == 0
                 && currentDay != data.suppressedDay;
         boolean armed = data.forcedBloodMoon == 1 || scheduledDay;
         boolean active = armed && night;
@@ -125,7 +128,11 @@ public class ApocalypseEventManager {
             if (active) {
                 AABB world = new AABB(-29999999, -64, -29999999, 29999999, 320, 29999999);
                 for (Zombie zombie : level.getEntitiesOfClass(Zombie.class, world)) {
+                    if (zombie.isDeadOrDying()) continue;
+                    float healthBefore = zombie.getHealth();
+                    float maxBefore = zombie.getMaxHealth();
                     applyBloodMoonBuff(zombie);
+                    reconcileHealth(zombie, healthBefore, maxBefore);
                 }
             } else {
                 stripBloodMoonBuffs(level);
@@ -300,37 +307,60 @@ public class ApocalypseEventManager {
             zombie.setCustomNameVisible(false);
         }
 
-        ApocalypseSavedData data = ApocalypseSavedData.get(serverLevel);
-        if (data.daysElapsed < HZAModConfig.phase2StartDay.get() && !data.bloodMoonActive) {
+        applyEvolution(zombie, serverLevel, ApocalypseSavedData.get(serverLevel));
+    }
+
+    private static int evolutionDays(ApocalypseSavedData data) {
+        int displayDay = data.daysElapsed + 1;
+        return Math.max(0, displayDay - HZAModConfig.phase2StartDay.get() + 1);
+    }
+
+    private void refreshEvolution(ServerLevel level, ApocalypseSavedData data) {
+        AABB world = new AABB(-29999999, -64, -29999999, 29999999, 320, 29999999);
+        for (Zombie zombie : level.getEntitiesOfClass(Zombie.class, world)) {
+            applyEvolution(zombie, level, data);
+        }
+    }
+
+    private void applyEvolution(Zombie zombie, ServerLevel level, ApocalypseSavedData data) {
+        if (zombie.isDeadOrDying()) return;
+
+        int daysPassed = evolutionDays(data);
+        if (daysPassed <= 0 && !data.bloodMoonActive) {
             stripBloodMoonBuff(zombie);
             return;
         }
 
-        int daysPassed = Math.max(0, data.daysElapsed - HZAModConfig.phase2StartDay.get() + 1);
+        float healthBefore = zombie.getHealth();
+        float maxBefore = zombie.getMaxHealth();
 
-        double speedMult = daysPassed * HZAModConfig.speedBoostPerDay.get();
-        double damageMult = daysPassed * HZAModConfig.damageBoostPerDay.get();
-        double healthAdd = daysPassed * HZAModConfig.healthBoostPerDay.get();
-
-        applyModifier(zombie, Attributes.MOVEMENT_SPEED, SPEED_MODIFIER_UUID, "HZA Speed Evolution", speedMult, AttributeModifier.Operation.MULTIPLY_BASE);
-        applyModifier(zombie, Attributes.ATTACK_DAMAGE, DAMAGE_MODIFIER_UUID, "HZA Damage Evolution", damageMult, AttributeModifier.Operation.MULTIPLY_BASE);
-        applyModifier(zombie, Attributes.MAX_HEALTH, HEALTH_MODIFIER_UUID, "HZA Health Evolution", healthAdd, AttributeModifier.Operation.ADDITION);
+        applyModifier(zombie, Attributes.MOVEMENT_SPEED, SPEED_MODIFIER_UUID, "HZA Speed Evolution", daysPassed * HZAModConfig.speedBoostPerDay.get(), AttributeModifier.Operation.MULTIPLY_BASE);
+        applyModifier(zombie, Attributes.ATTACK_DAMAGE, DAMAGE_MODIFIER_UUID, "HZA Damage Evolution", daysPassed * HZAModConfig.damageBoostPerDay.get(), AttributeModifier.Operation.MULTIPLY_BASE);
+        applyModifier(zombie, Attributes.MAX_HEALTH, HEALTH_MODIFIER_UUID, "HZA Health Evolution", daysPassed * HZAModConfig.healthBoostPerDay.get(), AttributeModifier.Operation.ADDITION);
 
         if (data.bloodMoonActive) {
             applyBloodMoonBuff(zombie);
         } else {
             stripBloodMoonBuff(zombie);
         }
-        zombie.setHealth(zombie.getMaxHealth());
+
+        reconcileHealth(zombie, healthBefore, maxBefore);
 
         if (daysPassed >= 1 && zombie.getItemBySlot(EquipmentSlot.MAINHAND).isEmpty()) {
-            ItemStack weapon = pickConfiguredWeapon(serverLevel);
+            ItemStack weapon = pickConfiguredWeapon(level);
             if (!weapon.isEmpty()) {
                 zombie.setItemSlot(EquipmentSlot.MAINHAND, weapon);
             }
         }
     }
 
+    private void reconcileHealth(Zombie zombie, float healthBefore, float maxBefore) {
+        float maxAfter = zombie.getMaxHealth();
+        float target = healthBefore + Math.max(0.0F, maxAfter - maxBefore);
+        zombie.setHealth(Math.min(target, maxAfter));
+    }
+
+    // Applies blood moon modifiers only; the caller reconciles health afterwards.
     private void applyBloodMoonBuff(Zombie zombie) {
         applyModifier(zombie, Attributes.MAX_HEALTH, BM_HEALTH_UUID, "hza_bloodmoon_health", 0, AttributeModifier.Operation.ADDITION);
         double bmHealth = zombie.getMaxHealth() * HZAModConfig.bloodMoonHealthMultiplier.get();
@@ -338,7 +368,6 @@ public class ApocalypseEventManager {
         applyModifier(zombie, Attributes.ATTACK_DAMAGE, BM_DAMAGE_UUID, "hza_bloodmoon_damage", HZAModConfig.bloodMoonDamageMultiplier.get(), AttributeModifier.Operation.MULTIPLY_BASE);
         applyModifier(zombie, Attributes.MAX_HEALTH, BM_HEALTH_UUID, "hza_bloodmoon_health", bmHealth, AttributeModifier.Operation.ADDITION);
         zombie.getPersistentData().putBoolean("hza_bloodmoon_buff", true);
-        zombie.setHealth(zombie.getMaxHealth());
     }
 
     private void stripBloodMoonBuffs(ServerLevel level) {
