@@ -48,6 +48,7 @@ import java.util.UUID;
 public class ApocalypseEventManager {
 
     private static final Logger LOGGER = LogManager.getLogger();
+    private static final double POPULATION_RADIUS = 64.0;
     private int spawnTickCounter = 0;
 
     // Cached lookup for suppressedEntityIds (rebuilt only when the config list changes).
@@ -202,26 +203,34 @@ public class ApocalypseEventManager {
     }
 
     private void spawnCustomZombies(ServerLevel level, ServerPlayer player, ApocalypseSavedData data) {
-        AABB checkArea = player.getBoundingBox().inflate(64.0);
+        int dayNumber = data.daysElapsed + 1;
+        int growthDays = Math.max(0, dayNumber - HZAModConfig.zombieGrowthStartDay.get() + 1);
+
+        int populationCap = HZAModConfig.maxZombiesPerPlayer.get()
+                + Math.min(growthDays * HZAModConfig.populationGrowthPerDay.get(), HZAModConfig.maxPopulationGrowth.get());
+
+        AABB checkArea = player.getBoundingBox().inflate(POPULATION_RADIUS);
         List<Zombie> nearbyZombies = level.getEntitiesOfClass(Zombie.class, checkArea);
-        if (nearbyZombies.size() >= HZAModConfig.maxZombiesPerPlayer.get()) {
+        if (nearbyZombies.size() >= populationCap) {
             return;
         }
 
         int baseCount = HZAModConfig.baseZombiesPerSpawn.get();
-        int dayNumber = data.daysElapsed + 1;
-        int growthDays = Math.max(0, dayNumber - HZAModConfig.zombieGrowthStartDay.get());
         int extraZombies = Math.min(growthDays * HZAModConfig.zombiesAddedPerDay.get(), HZAModConfig.maxAdditionalZombies.get());
         int totalZombies = baseCount + extraZombies;
 
         if (data.bloodMoonActive) totalZombies *= 3;
+
+        if (HZAModConfig.archetypeDebugLogging.get()) {
+            LOGGER.info("[HZA] Spawn wave: day {} -> {} zombies (base {}, extra {}, cap {}, blood moon {})", dayNumber, totalZombies, baseCount, extraZombies, populationCap, data.bloodMoonActive);
+        }
 
         int range = HZAModConfig.spawnRange.get();
         int minDist = HZAModConfig.minSpawnDistance.get();
         int maxLight = HZAModConfig.maxBlockLightForSpawning.get();
 
         for (int i = 0; i < totalZombies; i++) {
-            if (nearbyZombies.size() >= HZAModConfig.maxZombiesPerPlayer.get()) break;
+            if (nearbyZombies.size() >= populationCap) break;
 
             int attempts = 0;
             boolean spawned = false;
@@ -292,7 +301,7 @@ public class ApocalypseEventManager {
             if (!zombie.getPersistentData().contains("hza_archetype")) continue;
             if (zombie.isCustomNameVisible()) zombie.setCustomNameVisible(false);
             if (zombie.tickCount < 600) continue;
-            if (level.getNearestPlayer(zombie, 48.0) == null) {
+            if (level.getNearestPlayer(zombie, POPULATION_RADIUS) == null) {
                 zombie.discard();
             }
         }

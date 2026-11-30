@@ -21,6 +21,8 @@ public class HZAModConfig {
     public static final ForgeConfigSpec.IntValue phase2StartDay;
     public static final ForgeConfigSpec.IntValue zombiesAddedPerDay;
     public static final ForgeConfigSpec.IntValue maxAdditionalZombies;
+    public static final ForgeConfigSpec.IntValue populationGrowthPerDay;
+    public static final ForgeConfigSpec.IntValue maxPopulationGrowth;
     public static final ForgeConfigSpec.DoubleValue speedBoostPerDay;
     public static final ForgeConfigSpec.DoubleValue damageBoostPerDay;
     public static final ForgeConfigSpec.DoubleValue healthBoostPerDay;
@@ -42,11 +44,13 @@ public class HZAModConfig {
     public static final ForgeConfigSpec.BooleanValue enableArchetypeEquipment;
     public static final ForgeConfigSpec.DoubleValue archetypeDropChance;
     public static final ForgeConfigSpec.BooleanValue archetypeDebugLogging;
-    
+
     public static final ForgeConfigSpec.IntValue zombieGrowthStartDay;
     public static final ForgeConfigSpec.ConfigValue<String> zombieDisplayName;
     public static final ForgeConfigSpec.BooleanValue suppressModZombieSpawns;
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> suppressedEntityIds;
+    
+    public static final ForgeConfigSpec.BooleanValue zombiesBurnInSunlight;
 
     static {
         BUILDER.push("Phase 1 - Realistic Spawning");
@@ -58,7 +62,7 @@ public class HZAModConfig {
         spawnRange = BUILDER.defineInRange("spawnRange", 30, 16, 128);
         minSpawnDistance = BUILDER.defineInRange("minSpawnDistance", 12, 8, 64);
         maxBlockLightForSpawning = BUILDER.defineInRange("maxBlockLightForSpawning", 0, -1, 15);
-        maxZombiesPerPlayer = BUILDER.comment("Maximum zombies allowed in a 64-block radius around a player before custom spawning stops.").defineInRange("maxZombiesPerPlayer", 50, 0, 500);
+        maxZombiesPerPlayer = BUILDER.comment("Base population cap: maximum zombies allowed in a 64-block radius around a player before custom spawning stops. Grows per day via populationGrowthPerDay.").defineInRange("maxZombiesPerPlayer", 50, 0, 500);
         BUILDER.pop();
 
         BUILDER.push("Phase 2 - Evolving Zombies");
@@ -66,6 +70,8 @@ public class HZAModConfig {
         zombiesAddedPerDay = BUILDER.defineInRange("zombiesAddedPerDay", 1, 0, 20);
         maxAdditionalZombies = BUILDER.defineInRange("maxAdditionalZombies", 50, 0, 200);
         zombieGrowthStartDay = BUILDER.comment("Day number from which the per-day extra zombie growth begins. Day 1 = first day.").defineInRange("zombieGrowthStartDay", 2, 1, 10000);
+        populationGrowthPerDay = BUILDER.comment("Extra population cap gained per growth day, on top of maxZombiesPerPlayer. Shares zombieGrowthStartDay. This is what makes the horde ceiling grow over time.").defineInRange("populationGrowthPerDay", 2, 0, 50);
+        maxPopulationGrowth = BUILDER.comment("Hard ceiling on the extra population cap, so the horde does not grow without bound and lag the game.").defineInRange("maxPopulationGrowth", 150, 0, 500);
         speedBoostPerDay = BUILDER.defineInRange("speedBoostPerDay", 0.02, 0.0, 1.0);
         damageBoostPerDay = BUILDER.defineInRange("damageBoostPerDay", 0.1, 0.0, 5.0);
         healthBoostPerDay = BUILDER.defineInRange("healthBoostPerDay", 2.0, 0.0, 50.0);
@@ -93,12 +99,13 @@ public class HZAModConfig {
                 "Another sunrise. Another chance.",
                 "They never stop walking."), entry -> entry instanceof String);
         BUILDER.pop();
-        
+
         BUILDER.push("Variants");
         zombieDisplayName = BUILDER.comment("Display name given to infected zombies, shown in death messages. Empty = no custom name.").define("zombieDisplayName", "Walker");
         BUILDER.pop();
 
         BUILDER.push("Mod Zombie Suppression");
+        zombiesBurnInSunlight = BUILDER.comment("If false, zombies never catch fire from sunlight. They still burn from lava, fire, flint and steel, and other heat sources.").define("zombiesBurnInSunlight", false);
         suppressModZombieSpawns = BUILDER.comment("If true, natural spawns of entity types matching suppressedEntityIds are cancelled. Spawn eggs and commands still work.").define("suppressModZombieSpawns", true);
         suppressedEntityIds = BUILDER.comment("Entity type ids, or prefixes ending in *, that must not spawn naturally.").defineList("suppressedEntityIds", List.of(
                 "apocalypsenow:walker_*",
