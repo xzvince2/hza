@@ -8,6 +8,7 @@ import java.util.Map;
 public class ArchetypeData {
     public List<String> targetEntities = new ArrayList<>();
     public Map<String, Archetype> archetypes = new LinkedHashMap<>();
+    public Map<String, Map<String, Double>> structureWeights = new LinkedHashMap<>();
 
     public static class Archetype {
         public double weight = 1.0;
@@ -20,6 +21,8 @@ public class ArchetypeData {
         public List<List<String>> sets = new ArrayList<>();
         public List<Entry> pieces = new ArrayList<>();
         public List<Entry> held = new ArrayList<>();
+        public String mainHand = "";
+        public String offHand = "";
     }
 
     public static class Entry {

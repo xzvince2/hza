@@ -3,7 +3,6 @@ plugins {
     id 'idea'
     id 'net.minecraftforge.gradle' version '[6.0.16,6.2)'
     id 'org.parchmentmc.librarian.forgegradle' version '1.+'
-    id 'org.spongepowered.mixin' version '0.7.+' // ADDITION 1: mixin plugin
 }
 
 group = mod_group_id
@@ -52,12 +51,6 @@ minecraft {
     }
 }
 
-// ADDITION 2: register the refmap + mixin config (handles dev runs; jar manifest handles production)
-mixin {
-    add sourceSets.main, 'hza.refmap.json'
-    config 'hza.mixins.json'
-}
-
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 repositories {
@@ -68,8 +61,6 @@ repositories {
 
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
-    // ADDITION 4: mixin annotation processor (generates the refmap at compile time).
-    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 }
 
 tasks.named('processResources', ProcessResources).configure {
@@ -96,7 +87,6 @@ tasks.named('jar', Jar).configure {
                 'Implementation-Version'  : project.jar.archiveVersion,
                 'Implementation-Vendor'   : mod_authors,
                 'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ"),
-                'MixinConfigs'            : 'hza.mixins.json' // ADDITION 5: load mixin config in the built jar
         ])
     }
     finalizedBy 'reobfJar'

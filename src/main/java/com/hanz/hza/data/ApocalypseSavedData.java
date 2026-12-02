@@ -6,7 +6,7 @@ import net.minecraft.world.level.saveddata.SavedData;
 
 public class ApocalypseSavedData extends SavedData {
     private static final String DATA_NAME = "hza_apocalypse_data";
-    
+
     public int daysElapsed = 0;
     public int lastDayTime = 0;
     public int lastAnnouncedDay = -1;
@@ -15,7 +15,9 @@ public class ApocalypseSavedData extends SavedData {
     public boolean bloodMoonActive = false;
 
     public static ApocalypseSavedData get(ServerLevel level) {
-        return level.getDataStorage().computeIfAbsent(tag -> {
+        // Single authoritative dataset stored in the overworld, shared by all dimensions.
+        ServerLevel overworld = level.getServer().overworld();
+        return overworld.getDataStorage().computeIfAbsent(tag -> {
             ApocalypseSavedData data = new ApocalypseSavedData();
             if (tag != null) {
                 data.daysElapsed = tag.getInt("DaysElapsed");

@@ -3,6 +3,10 @@ package com.hanz.hza.events;
 import com.hanz.hza.config.HZAModConfig;
 import com.hanz.hza.data.ApocalypseSavedData;
 import com.hanz.hza.network.HzaNetwork;
+import com.hanz.hza.ai.ZombieScentGoal;
+import com.hanz.hza.ai.ZombieInvestigateGoal;
+import com.hanz.hza.ai.ZombieLastKnownPositionGoal;
+import com.hanz.hza.ai.ZombieMigrationGoal;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -300,6 +304,7 @@ public class ApocalypseEventManager {
         for (Zombie zombie : level.getEntitiesOfClass(Zombie.class, world)) {
             if (!zombie.getPersistentData().contains("hza_archetype")) continue;
             if (zombie.isCustomNameVisible()) zombie.setCustomNameVisible(false);
+            if (zombie.getPersistentData().getLong("hza_migrate_until") > level.getGameTime()) continue;
             if (zombie.tickCount < 600) continue;
             if (level.getNearestPlayer(zombie, POPULATION_RADIUS) == null) {
                 zombie.discard();
@@ -316,6 +321,10 @@ public class ApocalypseEventManager {
             zombie.setCustomNameVisible(false);
         }
 
+        zombie.goalSelector.addGoal(4, new ZombieLastKnownPositionGoal(zombie));
+        zombie.goalSelector.addGoal(5, new ZombieScentGoal(zombie));
+        zombie.goalSelector.addGoal(6, new ZombieInvestigateGoal(zombie));
+        zombie.goalSelector.addGoal(6, new ZombieMigrationGoal(zombie));
         applyEvolution(zombie, serverLevel, ApocalypseSavedData.get(serverLevel));
     }
 
@@ -413,7 +422,7 @@ public class ApocalypseEventManager {
         ResourceLocation id = BuiltInRegistries.ENTITY_TYPE.getKey(event.getEntity().getType());
         if (id == null) return;
         String entityId = id.toString();
-        if (debug && (entityId.startsWith("apocalypsenow:") || entityId.startsWith("survival_instinct:"))) {
+        if (debug && !id.getNamespace().equals("minecraft")) {
             LOGGER.info("[HZA] Mod entity joined: {}", entityId);
         }
         if (!suppress) return;

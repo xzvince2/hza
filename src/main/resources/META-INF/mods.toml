@@ -26,29 +26,36 @@ side = "BOTH"
 
 # --- optional dependencies ---
 [[dependencies."${mod_id}"]]
-modId = "apocalypsenow"
-mandatory = false
-versionRange = "[3.0.5,)"
-ordering = "AFTER"
-side = "BOTH"
-
-[[dependencies."${mod_id}"]]
-modId = "survival_instinct"
-mandatory = false
-versionRange = "[1.0.2,)"
-ordering = "AFTER"
-side = "BOTH"
-
-[[dependencies."${mod_id}"]]
-modId = "survival_instinct_apocalypse_compat"
+modId = "sa_combat"
 mandatory = false
 versionRange = "[1.0.0,)"
 ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies."${mod_id}"]]
-modId = "tacz"
+modId = "sa_core"
 mandatory = false
-versionRange = "[0,)"
+versionRange = "[1.0.1,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "the_lost_city"
+mandatory = false
+versionRange = "[1.5.2,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "the_lost_city_sa_extended"
+mandatory = false
+versionRange = "[1.0.0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "survivors_arsenal_community_structures"
+mandatory = false
+versionRange = "[1.0.1,)"
 ordering = "AFTER"
 side = "BOTH"
