@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "hza:siren_structure",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 846201937,
+    "spacing": 32,
+    "separation": 16
+  }
+}

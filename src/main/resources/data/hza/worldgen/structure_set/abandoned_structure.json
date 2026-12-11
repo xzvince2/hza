@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "hza:abandoned_structure",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 1846723591,
+    "spacing": 18,
+    "separation": 8
+  }
+}

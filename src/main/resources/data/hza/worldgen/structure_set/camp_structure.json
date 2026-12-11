@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "hza:camp_structure",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 1190582741,
+    "spacing": 24,
+    "separation": 10
+  }
+}

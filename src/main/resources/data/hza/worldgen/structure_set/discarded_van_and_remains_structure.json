@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "hza:discarded_van_and_remains_structure",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 1529837264,
+    "spacing": 14,
+    "separation": 6
+  }
+}

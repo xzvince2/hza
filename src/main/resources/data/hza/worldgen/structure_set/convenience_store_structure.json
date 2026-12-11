@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "hza:convenience_store_structure",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 673920485,
+    "spacing": 20,
+    "separation": 8
+  }
+}
