@@ -172,18 +172,9 @@ public class SurvivorEntity extends PathfinderMob {
 
         if (isDowned()) {
             this.setBoundingBox(new AABB(
-                    this.getX() - 1.2D, this.getY(), this.getZ() - 1.2D,
-                    this.getX() + 1.2D, this.getY() + 0.5D, this.getZ() + 1.2D));
-        }
-
-        if (isDowned() && !this.level().isClientSide) {
+                    this.getX() - 0.45D, this.getY(), this.getZ() - 0.45D,
+                    this.getX() + 0.45D, this.getY() + 0.5D, this.getZ() + 0.45D));
             this.getNavigation().stop();
-            Vec3 motion = this.getDeltaMovement();
-            this.setDeltaMovement(0.0D, (motion.y - 0.08D) * 0.98D, 0.0D);
-            this.move(MoverType.SELF, this.getDeltaMovement());
-            if (this.onGround()) {
-                this.setDeltaMovement(0.0D, 0.0D, 0.0D);
-            }
         }
 
         if (isSleeping() && !this.level().isClientSide) {
@@ -519,5 +510,22 @@ public class SurvivorEntity extends PathfinderMob {
     @Override
     public boolean isPushable() {
         return !isDowned() && super.isPushable();
+    }
+    
+    @Override
+    public void aiStep() {
+        if (isDowned()) {
+            double dy = this.getDeltaMovement().y - 0.08D;
+            if (this.level().noCollision(this, this.getBoundingBox().move(0.0D, dy, 0.0D))) {
+                this.setDeltaMovement(0.0D, dy, 0.0D);
+                this.setPos(this.getX(), this.getY() + dy, this.getZ());
+                this.setOnGround(false);
+            } else {
+                this.setDeltaMovement(Vec3.ZERO);
+                this.setOnGround(true);
+            }
+            return;
+        }
+        super.aiStep();
     }
 }

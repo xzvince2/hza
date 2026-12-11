@@ -43,7 +43,9 @@ public class SurvivorInventoryScreen extends AbstractContainerScreen<SurvivorInv
         float pitch = (float) Math.atan((ey - 50 - mouseY) / 40.0F);
         Quaternionf pose = new Quaternionf().rotationXYZ(pitch, yaw, (float) Math.PI);
         Quaternionf camera = new Quaternionf().rotationXYZ(-pitch, -yaw, (float) Math.PI);
+        SurvivorRenderer.previewUpright = true;
         InventoryScreen.renderEntityInInventory(g, ex, ey, 25, pose, camera, this.menu.survivor);
+        SurvivorRenderer.previewUpright = false;
     }
 
     private void slotBg(GuiGraphics g, int x, int y) {

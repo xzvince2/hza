@@ -26,6 +26,7 @@ public class SurvivorRenderer extends HumanoidMobRenderer<SurvivorEntity, Humano
 
     private static ResourceManager cachedManager;
     private static List<ResourceLocation> discovered = Collections.emptyList();
+    public static boolean previewUpright;
 
     public SurvivorRenderer(EntityRendererProvider.Context context) {
         super(context, new PlayerModel<SurvivorEntity>(context.bakeLayer(ModelLayers.PLAYER), false), 0.5F);
@@ -69,7 +70,7 @@ public class SurvivorRenderer extends HumanoidMobRenderer<SurvivorEntity, Humano
     @Override
     protected void setupRotations(SurvivorEntity entity, PoseStack pose, float ageInTicks, float rotationYaw, float partialTick) {
         super.setupRotations(entity, pose, ageInTicks, rotationYaw, partialTick);
-        if (entity.isDowned() || entity.isSleeping()) {
+        if ((entity.isDowned() || entity.isSleeping()) && !previewUpright) {
             pose.translate(0.0D, 0.13D, 0.0D);
             pose.mulPose(Axis.XP.rotationDegrees(90.0F));
         }
