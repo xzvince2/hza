@@ -4,7 +4,11 @@ import com.hanz.hza.config.HZAModConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.item.AxeItem;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.EnumSet;
@@ -16,6 +20,7 @@ public class SurvivorTreeGoal extends Goal {
     private int nextCheck;
     private int breakTicks;
     private int lastStage = -1;
+    private ItemStack heldBefore;
 
     public SurvivorTreeGoal(SurvivorEntity survivor) {
         this.survivor = survivor;
@@ -44,6 +49,7 @@ public class SurvivorTreeGoal extends Goal {
     public void start() {
         breakTicks = 0;
         lastStage = -1;
+        swapToAxe();
         move();
     }
 
@@ -52,6 +58,7 @@ public class SurvivorTreeGoal extends Goal {
         if (survivor.level() instanceof ServerLevel level && target != null) {
             level.destroyBlockProgress(survivor.getId(), target, -1);
         }
+        restoreHand();
         target = null;
         survivor.getNavigation().stop();
     }
@@ -64,6 +71,7 @@ public class SurvivorTreeGoal extends Goal {
         if (survivor.blockPosition().distSqr(target) <= 6.25D) {
             survivor.getNavigation().stop();
             breakTicks++;
+            if (breakTicks % 6 == 0) survivor.swing(InteractionHand.MAIN_HAND);
             int stage = Math.min(9, breakTicks * 10 / 60);
             if (stage != lastStage) {
                 level.destroyBlockProgress(survivor.getId(), target, stage);
@@ -77,6 +85,28 @@ public class SurvivorTreeGoal extends Goal {
         } else {
             move();
         }
+    }
+
+    private void swapToAxe() {
+        if (survivor.getMainHandItem().getItem() instanceof AxeItem) return;
+        for (int i = 0; i < survivor.getStash().getContainerSize(); i++) {
+            ItemStack stack = survivor.getStash().getItem(i);
+            if (stack.getItem() instanceof AxeItem) {
+                heldBefore = survivor.getMainHandItem().copy();
+                survivor.setItemSlot(EquipmentSlot.MAINHAND, stack.copy());
+                survivor.getStash().setItem(i, ItemStack.EMPTY);
+                survivor.setDropChance(EquipmentSlot.MAINHAND, 1.0F);
+                return;
+            }
+        }
+    }
+
+    private void restoreHand() {
+        if (heldBefore == null) return;
+        ItemStack axe = survivor.getMainHandItem();
+        survivor.setItemSlot(EquipmentSlot.MAINHAND, heldBefore);
+        heldBefore = null;
+        if (!axe.isEmpty()) survivor.stashOrDrop(axe);
     }
 
     private void move() {

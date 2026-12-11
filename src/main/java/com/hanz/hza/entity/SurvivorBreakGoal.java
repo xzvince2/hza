@@ -8,6 +8,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.InteractionHand;
 
 import java.util.EnumSet;
 
@@ -82,6 +83,7 @@ public class SurvivorBreakGoal extends Goal {
 
         survivor.getNavigation().stop();
         breakTicks++;
+        if (breakTicks % 6 == 0) survivor.swing(InteractionHand.MAIN_HAND);
         int stage = Math.min(9, breakTicks * 10 / Math.max(1, HZAModConfig.survivorBreakTicks.get()));
         if (stage != lastStage) {
             level.destroyBlockProgress(survivor.getId(), target, stage);

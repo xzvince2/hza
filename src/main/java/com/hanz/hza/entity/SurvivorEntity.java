@@ -168,12 +168,25 @@ public class SurvivorEntity extends PathfinderMob {
 
         if (isDowned() || isSleeping()) {
             this.walkAnimation.setSpeed(0.0F);
+            this.walkAnimation.update(0.0F, 0.4F);
+            this.swinging = false;
+            this.swingTime = 0;
+            this.attackTime = 0;
+            this.yBodyRot = this.getYRot();
+            this.yBodyRotO = this.getYRot();
+            this.yHeadRot = this.getYRot();
+            this.yHeadRotO = this.getYRot();
         }
 
         if (isDowned()) {
-            this.setBoundingBox(new AABB(
-                    this.getX() - 0.45D, this.getY(), this.getZ() - 0.45D,
-                    this.getX() + 0.45D, this.getY() + 0.5D, this.getZ() + 0.45D));
+            float yawRad = this.getYRot() * ((float) Math.PI / 180.0F);
+            double sin = Math.sin(yawRad);
+            double cos = Math.cos(yawRad);
+            double cx = this.getX() + sin * 0.8D;
+            double cz = this.getZ() - cos * 0.8D;
+            double hx = Math.abs(sin) * 0.95D + Math.abs(cos) * 0.3D;
+            double hz = Math.abs(cos) * 0.95D + Math.abs(sin) * 0.3D;
+            this.setBoundingBox(new AABB(cx - hx, this.getY(), cz - hz, cx + hx, this.getY() + 0.5D, cz + hz));
             this.getNavigation().stop();
         }
 
@@ -517,7 +530,10 @@ public class SurvivorEntity extends PathfinderMob {
         if (isDowned()) {
             if (!this.level().isClientSide) {
                 double dy = this.getDeltaMovement().y - 0.08D;
-                if (this.level().noCollision(this, this.getBoundingBox().move(0.0D, dy, 0.0D))) {
+                AABB probe = new AABB(
+                        this.getX() - 0.3D, this.getY(), this.getZ() - 0.3D,
+                        this.getX() + 0.3D, this.getY() + 0.5D, this.getZ() + 0.3D).move(0.0D, dy, 0.0D);
+                if (!this.level().getBlockCollisions(this, probe).iterator().hasNext()) {
                     this.setDeltaMovement(0.0D, dy, 0.0D);
                     this.setPos(this.getX(), this.getY() + dy, this.getZ());
                     this.setOnGround(false);
