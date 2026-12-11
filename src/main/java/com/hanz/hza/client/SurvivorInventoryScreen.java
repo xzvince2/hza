@@ -39,10 +39,8 @@ public class SurvivorInventoryScreen extends AbstractContainerScreen<SurvivorInv
         g.fill(x + 121, y + 21, x + 169, y + 83, 0xFF000000);
         int ex = x + 145;
         int ey = y + 78;
-        float yaw = (float) Math.atan((ex - mouseX) / 40.0F);
-        float pitch = (float) Math.atan((ey - 50 - mouseY) / 40.0F);
-        Quaternionf pose = new Quaternionf().rotationXYZ(pitch, yaw, (float) Math.PI);
-        Quaternionf camera = new Quaternionf().rotationXYZ(-pitch, -yaw, (float) Math.PI);
+        Quaternionf pose = new Quaternionf().rotationXYZ(0.0F, 0.0F, (float) Math.PI);
+        Quaternionf camera = new Quaternionf().rotationXYZ(0.0F, 0.0F, (float) Math.PI);
         SurvivorRenderer.previewUpright = true;
         InventoryScreen.renderEntityInInventory(g, ex, ey, 25, pose, camera, this.menu.survivor);
         SurvivorRenderer.previewUpright = false;

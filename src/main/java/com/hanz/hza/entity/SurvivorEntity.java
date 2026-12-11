@@ -515,14 +515,16 @@ public class SurvivorEntity extends PathfinderMob {
     @Override
     public void aiStep() {
         if (isDowned()) {
-            double dy = this.getDeltaMovement().y - 0.08D;
-            if (this.level().noCollision(this, this.getBoundingBox().move(0.0D, dy, 0.0D))) {
-                this.setDeltaMovement(0.0D, dy, 0.0D);
-                this.setPos(this.getX(), this.getY() + dy, this.getZ());
-                this.setOnGround(false);
-            } else {
-                this.setDeltaMovement(Vec3.ZERO);
-                this.setOnGround(true);
+            if (!this.level().isClientSide) {
+                double dy = this.getDeltaMovement().y - 0.08D;
+                if (this.level().noCollision(this, this.getBoundingBox().move(0.0D, dy, 0.0D))) {
+                    this.setDeltaMovement(0.0D, dy, 0.0D);
+                    this.setPos(this.getX(), this.getY() + dy, this.getZ());
+                    this.setOnGround(false);
+                } else {
+                    this.setDeltaMovement(Vec3.ZERO);
+                    this.setOnGround(true);
+                }
             }
             return;
         }
