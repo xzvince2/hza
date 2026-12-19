@@ -1,0 +1,1413 @@
+HANZZZ'S ZOMBIE APOCALYPSE
+SURVIVOR DIALOGUE PACK — PART 001
+Language: English
+Entries: 100
+
+FORMAT NOTES
+- Each entry is a complete dialogue node, not one spoken line.
+- Availability: unrecruited, recruited, or any.
+- Player options are suggested on-screen button labels.
+- Each option includes the survivor's response.
+- Add your own conditions, cooldowns, trust checks, and dialogue IDs in code.
+
+========================================================================
+
+[DIALOGUE_001]
+Category: First meeting
+Availability: unrecruited
+Survivor: Hey. Stop there a second. I'm not looking for trouble.
+Player options:
+  1. Easy. I'm just passing through.
+     Survivor: Then keep your distance and we'll be fine.
+  2. Are you hurt?
+     Survivor: No. Just tired, and a little too cautious these days.
+  3. Do you live here?
+     Survivor: Not anymore. This place stopped feeling safe a while ago.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_002]
+Category: First meeting
+Availability: unrecruited
+Survivor: I haven't seen another person out here in days.
+Player options:
+  1. You found one now.
+     Survivor: Lucky me, I suppose. Try not to be another problem.
+  2. Have you been alone all that time?
+     Survivor: Long enough to get used to the quiet. Almost.
+  3. I'm looking for somewhere safe.
+     Survivor: If you find one, let me know. I could use that kind of luck.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_003]
+Category: First meeting
+Availability: unrecruited
+Survivor: Hold on. Who are you?
+Player options:
+  1. Just someone trying to survive.
+     Survivor: That makes two of us. Keep your hands where I can see them.
+  2. Does it matter?
+     Survivor: Out here? Usually. People can be more unpredictable than the things outside.
+  3. I'm not your enemy.
+     Survivor: Maybe not. I'll decide that for myself.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_004]
+Category: First meeting
+Availability: unrecruited
+Survivor: You came from the road. Is it clear?
+Player options:
+  1. Mostly. I didn't see anyone nearby.
+     Survivor: That's something, at least. I'll stay alert anyway.
+  2. There were infected nearby.
+     Survivor: Thanks for warning me. I won't wander out there carelessly.
+  3. Why do you ask?
+     Survivor: I'm considering moving. I don't want to walk straight into trouble.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_005]
+Category: First meeting
+Availability: unrecruited
+Survivor: You look like you've been traveling for a while.
+Player options:
+  1. I have. It's been a long trip.
+     Survivor: I know the feeling. Every road seems longer now.
+  2. I'm looking for supplies.
+     Survivor: Then we're after the same thing. There's not much left around here.
+  3. Just exploring.
+     Survivor: Must be nice to have the energy for that.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_006]
+Category: First meeting
+Availability: unrecruited
+Survivor: Don't come any closer. I need a moment.
+Player options:
+  1. I know what you mean.
+     Survivor: It's strange how much things have changed.
+  2. What do you miss most?
+     Survivor: The ordinary things. I never thought I'd miss them this much.
+  3. Maybe things will improve.
+     Survivor: I hope so. We need something to look forward to.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_007]
+Category: First meeting
+Availability: unrecruited
+Survivor: Have you seen anyone else traveling this way?
+Player options:
+  1. I know what you mean.
+     Survivor: It's strange how much things have changed.
+  2. What do you miss most?
+     Survivor: The ordinary things. I never thought I'd miss them this much.
+  3. Maybe things will improve.
+     Survivor: I hope so. We need something to look forward to.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_008]
+Category: First meeting
+Availability: unrecruited
+Survivor: This building isn't much, but it's all I've got.
+Player options:
+  1. I know what you mean.
+     Survivor: It's strange how much things have changed.
+  2. What do you miss most?
+     Survivor: The ordinary things. I never thought I'd miss them this much.
+  3. Maybe things will improve.
+     Survivor: I hope so. We need something to look forward to.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_009]
+Category: First meeting
+Availability: unrecruited
+Survivor: You startled me. I thought you were someone else.
+Player options:
+  1. I know what you mean.
+     Survivor: It's strange how much things have changed.
+  2. What do you miss most?
+     Survivor: The ordinary things. I never thought I'd miss them this much.
+  3. Maybe things will improve.
+     Survivor: I hope so. We need something to look forward to.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_010]
+Category: First meeting
+Availability: unrecruited
+Survivor: I was just about to leave this place.
+Player options:
+  1. I know what you mean.
+     Survivor: It's strange how much things have changed.
+  2. What do you miss most?
+     Survivor: The ordinary things. I never thought I'd miss them this much.
+  3. Maybe things will improve.
+     Survivor: I hope so. We need something to look forward to.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_011]
+Category: Small talk
+Availability: any
+Survivor: The weather has been strange lately.
+Player options:
+  1. I know what you mean.
+     Survivor: It's strange how much things have changed.
+  2. What do you miss most?
+     Survivor: The ordinary things. I never thought I'd miss them this much.
+  3. Maybe things will improve.
+     Survivor: I hope so. We need something to look forward to.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_012]
+Category: Small talk
+Availability: any
+Survivor: It's too quiet around here.
+Player options:
+  1. I know what you mean.
+     Survivor: It's strange how much things have changed.
+  2. What do you miss most?
+     Survivor: The ordinary things. I never thought I'd miss them this much.
+  3. Maybe things will improve.
+     Survivor: I hope so. We need something to look forward to.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_013]
+Category: Small talk
+Availability: any
+Survivor: I used to hate walking everywhere.
+Player options:
+  1. I know what you mean.
+     Survivor: It's strange how much things have changed.
+  2. What do you miss most?
+     Survivor: The ordinary things. I never thought I'd miss them this much.
+  3. Maybe things will improve.
+     Survivor: I hope so. We need something to look forward to.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_014]
+Category: Small talk
+Availability: any
+Survivor: I found an old photograph yesterday.
+Player options:
+  1. I know what you mean.
+     Survivor: It's strange how much things have changed.
+  2. What do you miss most?
+     Survivor: The ordinary things. I never thought I'd miss them this much.
+  3. Maybe things will improve.
+     Survivor: I hope so. We need something to look forward to.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_015]
+Category: Small talk
+Availability: any
+Survivor: I miss having a proper meal.
+Player options:
+  1. I know what you mean.
+     Survivor: It's strange how much things have changed.
+  2. What do you miss most?
+     Survivor: The ordinary things. I never thought I'd miss them this much.
+  3. Maybe things will improve.
+     Survivor: I hope so. We need something to look forward to.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_016]
+Category: Small talk
+Availability: any
+Survivor: I keep forgetting what day it is.
+Player options:
+  1. I know what you mean.
+     Survivor: It's strange how much things have changed.
+  2. What do you miss most?
+     Survivor: The ordinary things. I never thought I'd miss them this much.
+  3. Maybe things will improve.
+     Survivor: I hope so. We need something to look forward to.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_017]
+Category: Small talk
+Availability: any
+Survivor: The stars are clearer away from the city.
+Player options:
+  1. I know what you mean.
+     Survivor: It's strange how much things have changed.
+  2. What do you miss most?
+     Survivor: The ordinary things. I never thought I'd miss them this much.
+  3. Maybe things will improve.
+     Survivor: I hope so. We need something to look forward to.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_018]
+Category: Small talk
+Availability: any
+Survivor: I found a book in the next building.
+Player options:
+  1. I know what you mean.
+     Survivor: It's strange how much things have changed.
+  2. What do you miss most?
+     Survivor: The ordinary things. I never thought I'd miss them this much.
+  3. Maybe things will improve.
+     Survivor: I hope so. We need something to look forward to.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_019]
+Category: Small talk
+Availability: any
+Survivor: I used to complain about boring days.
+Player options:
+  1. I know what you mean.
+     Survivor: It's strange how much things have changed.
+  2. What do you miss most?
+     Survivor: The ordinary things. I never thought I'd miss them this much.
+  3. Maybe things will improve.
+     Survivor: I hope so. We need something to look forward to.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_020]
+Category: Small talk
+Availability: any
+Survivor: Do you ever wonder what happened to everyone?
+Player options:
+  1. I know what you mean.
+     Survivor: It's strange how much things have changed.
+  2. What do you miss most?
+     Survivor: The ordinary things. I never thought I'd miss them this much.
+  3. Maybe things will improve.
+     Survivor: I hope so. We need something to look forward to.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_021]
+Category: Daily check-in
+Availability: recruited
+Survivor: How are you holding up today?
+Player options:
+  1. I'm doing alright. How about you?
+     Survivor: I'm okay. A little tired, but nothing I can't handle.
+  2. Could be better.
+     Survivor: Then let's take things slowly today.
+  3. I'm ready to keep moving.
+     Survivor: Alright. I'll stay close.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_022]
+Category: Daily check-in
+Availability: recruited
+Survivor: Did you get enough rest?
+Player options:
+  1. I'm doing alright. How about you?
+     Survivor: I'm okay. A little tired, but nothing I can't handle.
+  2. Could be better.
+     Survivor: Then let's take things slowly today.
+  3. I'm ready to keep moving.
+     Survivor: Alright. I'll stay close.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_023]
+Category: Daily check-in
+Availability: recruited
+Survivor: Anything you want to talk about?
+Player options:
+  1. I'm doing alright. How about you?
+     Survivor: I'm okay. A little tired, but nothing I can't handle.
+  2. Could be better.
+     Survivor: Then let's take things slowly today.
+  3. I'm ready to keep moving.
+     Survivor: Alright. I'll stay close.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_024]
+Category: Daily check-in
+Availability: recruited
+Survivor: I was thinking about our next stop.
+Player options:
+  1. I'm doing alright. How about you?
+     Survivor: I'm okay. A little tired, but nothing I can't handle.
+  2. Could be better.
+     Survivor: Then let's take things slowly today.
+  3. I'm ready to keep moving.
+     Survivor: Alright. I'll stay close.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_025]
+Category: Daily check-in
+Availability: recruited
+Survivor: You seem distracted. Everything alright?
+Player options:
+  1. I'm doing alright. How about you?
+     Survivor: I'm okay. A little tired, but nothing I can't handle.
+  2. Could be better.
+     Survivor: Then let's take things slowly today.
+  3. I'm ready to keep moving.
+     Survivor: Alright. I'll stay close.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_026]
+Category: Daily check-in
+Availability: recruited
+Survivor: It's nice having someone to travel with.
+Player options:
+  1. I'm doing alright. How about you?
+     Survivor: I'm okay. A little tired, but nothing I can't handle.
+  2. Could be better.
+     Survivor: Then let's take things slowly today.
+  3. I'm ready to keep moving.
+     Survivor: Alright. I'll stay close.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_027]
+Category: Daily check-in
+Availability: recruited
+Survivor: Do you think we'll find a place to settle?
+Player options:
+  1. I'm doing alright. How about you?
+     Survivor: I'm okay. A little tired, but nothing I can't handle.
+  2. Could be better.
+     Survivor: Then let's take things slowly today.
+  3. I'm ready to keep moving.
+     Survivor: Alright. I'll stay close.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_028]
+Category: Daily check-in
+Availability: recruited
+Survivor: I noticed you've been carrying a lot lately.
+Player options:
+  1. I'm doing alright. How about you?
+     Survivor: I'm okay. A little tired, but nothing I can't handle.
+  2. Could be better.
+     Survivor: Then let's take things slowly today.
+  3. I'm ready to keep moving.
+     Survivor: Alright. I'll stay close.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_029]
+Category: Daily check-in
+Availability: recruited
+Survivor: Do you want me to take the lead for a while?
+Player options:
+  1. I'm doing alright. How about you?
+     Survivor: I'm okay. A little tired, but nothing I can't handle.
+  2. Could be better.
+     Survivor: Then let's take things slowly today.
+  3. I'm ready to keep moving.
+     Survivor: Alright. I'll stay close.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_030]
+Category: Daily check-in
+Availability: recruited
+Survivor: I had a strange dream last night.
+Player options:
+  1. I'm doing alright. How about you?
+     Survivor: I'm okay. A little tired, but nothing I can't handle.
+  2. Could be better.
+     Survivor: Then let's take things slowly today.
+  3. I'm ready to keep moving.
+     Survivor: Alright. I'll stay close.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_031]
+Category: Supplies
+Availability: any
+Survivor: Have you found anything useful lately?
+Player options:
+  1. What do you need?
+     Survivor: A few basic supplies would make things easier.
+  2. I'll see what I can find.
+     Survivor: Thank you. No need to take unnecessary risks.
+  3. Not right now.
+     Survivor: Understood. I'll make what I have last.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_032]
+Category: Supplies
+Availability: any
+Survivor: I'm running low on food.
+Player options:
+  1. What do you need?
+     Survivor: A few basic supplies would make things easier.
+  2. I'll see what I can find.
+     Survivor: Thank you. No need to take unnecessary risks.
+  3. Not right now.
+     Survivor: Understood. I'll make what I have last.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_033]
+Category: Supplies
+Availability: any
+Survivor: Do you have any spare materials?
+Player options:
+  1. What do you need?
+     Survivor: A few basic supplies would make things easier.
+  2. I'll see what I can find.
+     Survivor: Thank you. No need to take unnecessary risks.
+  3. Not right now.
+     Survivor: Understood. I'll make what I have last.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_034]
+Category: Supplies
+Availability: any
+Survivor: I found a place that might have useful supplies.
+Player options:
+  1. What do you need?
+     Survivor: A few basic supplies would make things easier.
+  2. I'll see what I can find.
+     Survivor: Thank you. No need to take unnecessary risks.
+  3. Not right now.
+     Survivor: Understood. I'll make what I have last.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_035]
+Category: Supplies
+Availability: any
+Survivor: We should keep some food set aside.
+Player options:
+  1. What do you need?
+     Survivor: A few basic supplies would make things easier.
+  2. I'll see what I can find.
+     Survivor: Thank you. No need to take unnecessary risks.
+  3. Not right now.
+     Survivor: Understood. I'll make what I have last.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_036]
+Category: Supplies
+Availability: any
+Survivor: I don't like wasting useful materials.
+Player options:
+  1. What do you need?
+     Survivor: A few basic supplies would make things easier.
+  2. I'll see what I can find.
+     Survivor: Thank you. No need to take unnecessary risks.
+  3. Not right now.
+     Survivor: Understood. I'll make what I have last.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_037]
+Category: Supplies
+Availability: any
+Survivor: This container looks untouched.
+Player options:
+  1. What do you need?
+     Survivor: A few basic supplies would make things easier.
+  2. I'll see what I can find.
+     Survivor: Thank you. No need to take unnecessary risks.
+  3. Not right now.
+     Survivor: Understood. I'll make what I have last.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_038]
+Category: Supplies
+Availability: any
+Survivor: We should carry less unnecessary stuff.
+Player options:
+  1. What do you need?
+     Survivor: A few basic supplies would make things easier.
+  2. I'll see what I can find.
+     Survivor: Thank you. No need to take unnecessary risks.
+  3. Not right now.
+     Survivor: Understood. I'll make what I have last.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_039]
+Category: Supplies
+Availability: any
+Survivor: I could use a few basic supplies.
+Player options:
+  1. What do you need?
+     Survivor: A few basic supplies would make things easier.
+  2. I'll see what I can find.
+     Survivor: Thank you. No need to take unnecessary risks.
+  3. Not right now.
+     Survivor: Understood. I'll make what I have last.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_040]
+Category: Supplies
+Availability: any
+Survivor: I found something that might be useful to you.
+Player options:
+  1. What do you need?
+     Survivor: A few basic supplies would make things easier.
+  2. I'll see what I can find.
+     Survivor: Thank you. No need to take unnecessary risks.
+  3. Not right now.
+     Survivor: Understood. I'll make what I have last.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_041]
+Category: Recruitment
+Availability: unrecruited
+Survivor: Traveling alone is getting old. Do you have room for one more?
+Player options:
+  1. You can travel with me.
+     Survivor: Alright. I'll do my part and stay close.
+  2. I need to know more about you first.
+     Survivor: Fair enough. We can talk before making a decision.
+  3. Not right now.
+     Survivor: I understand. I won't take it personally.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_042]
+Category: Recruitment
+Availability: unrecruited
+Survivor: You seem organized. That's rare around here.
+Player options:
+  1. You can travel with me.
+     Survivor: Alright. I'll do my part and stay close.
+  2. I need to know more about you first.
+     Survivor: Fair enough. We can talk before making a decision.
+  3. Not right now.
+     Survivor: I understand. I won't take it personally.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_043]
+Category: Recruitment
+Availability: unrecruited
+Survivor: I don't want to be a burden to anyone.
+Player options:
+  1. You can travel with me.
+     Survivor: Alright. I'll do my part and stay close.
+  2. I need to know more about you first.
+     Survivor: Fair enough. We can talk before making a decision.
+  3. Not right now.
+     Survivor: I understand. I won't take it personally.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_044]
+Category: Recruitment
+Availability: unrecruited
+Survivor: If I travel with you, I need to know what to expect.
+Player options:
+  1. You can travel with me.
+     Survivor: Alright. I'll do my part and stay close.
+  2. I need to know more about you first.
+     Survivor: Fair enough. We can talk before making a decision.
+  3. Not right now.
+     Survivor: I understand. I won't take it personally.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_045]
+Category: Recruitment
+Availability: unrecruited
+Survivor: I can help with gathering and repairs. Would that be useful?
+Player options:
+  1. You can travel with me.
+     Survivor: Alright. I'll do my part and stay close.
+  2. I need to know more about you first.
+     Survivor: Fair enough. We can talk before making a decision.
+  3. Not right now.
+     Survivor: I understand. I won't take it personally.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_046]
+Category: Recruitment
+Availability: unrecruited
+Survivor: I don't know if I can trust another group.
+Player options:
+  1. You can travel with me.
+     Survivor: Alright. I'll do my part and stay close.
+  2. I need to know more about you first.
+     Survivor: Fair enough. We can talk before making a decision.
+  3. Not right now.
+     Survivor: I understand. I won't take it personally.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_047]
+Category: Recruitment
+Availability: unrecruited
+Survivor: Would you mind if I stayed nearby for a while?
+Player options:
+  1. You can travel with me.
+     Survivor: Alright. I'll do my part and stay close.
+  2. I need to know more about you first.
+     Survivor: Fair enough. We can talk before making a decision.
+  3. Not right now.
+     Survivor: I understand. I won't take it personally.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_048]
+Category: Recruitment
+Availability: unrecruited
+Survivor: I can follow directions, but I won't take pointless risks.
+Player options:
+  1. You can travel with me.
+     Survivor: Alright. I'll do my part and stay close.
+  2. I need to know more about you first.
+     Survivor: Fair enough. We can talk before making a decision.
+  3. Not right now.
+     Survivor: I understand. I won't take it personally.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_049]
+Category: Recruitment
+Availability: unrecruited
+Survivor: Are you looking for another person to travel with?
+Player options:
+  1. You can travel with me.
+     Survivor: Alright. I'll do my part and stay close.
+  2. I need to know more about you first.
+     Survivor: Fair enough. We can talk before making a decision.
+  3. Not right now.
+     Survivor: I understand. I won't take it personally.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_050]
+Category: Recruitment
+Availability: unrecruited
+Survivor: I think I'd rather face the road with someone I know.
+Player options:
+  1. You can travel with me.
+     Survivor: Alright. I'll do my part and stay close.
+  2. I need to know more about you first.
+     Survivor: Fair enough. We can talk before making a decision.
+  3. Not right now.
+     Survivor: I understand. I won't take it personally.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_051]
+Category: Trust
+Availability: any
+Survivor: You didn't have to help me earlier.
+Player options:
+  1. I'm glad you told me.
+     Survivor: Thanks. It means something to be heard.
+  2. You can take your time.
+     Survivor: I appreciate that. I don't want to rush things.
+  3. We'll keep working together.
+     Survivor: That's what I was hoping you'd say.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_052]
+Category: Trust
+Availability: any
+Survivor: I'm still getting used to having people around.
+Player options:
+  1. I'm glad you told me.
+     Survivor: Thanks. It means something to be heard.
+  2. You can take your time.
+     Survivor: I appreciate that. I don't want to rush things.
+  3. We'll keep working together.
+     Survivor: That's what I was hoping you'd say.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_053]
+Category: Trust
+Availability: any
+Survivor: I appreciate that you keep your word.
+Player options:
+  1. I'm glad you told me.
+     Survivor: Thanks. It means something to be heard.
+  2. You can take your time.
+     Survivor: I appreciate that. I don't want to rush things.
+  3. We'll keep working together.
+     Survivor: That's what I was hoping you'd say.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_054]
+Category: Trust
+Availability: any
+Survivor: I wasn't sure about you at first.
+Player options:
+  1. I'm glad you told me.
+     Survivor: Thanks. It means something to be heard.
+  2. You can take your time.
+     Survivor: I appreciate that. I don't want to rush things.
+  3. We'll keep working together.
+     Survivor: That's what I was hoping you'd say.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_055]
+Category: Trust
+Availability: any
+Survivor: I feel like I can talk to you.
+Player options:
+  1. I'm glad you told me.
+     Survivor: Thanks. It means something to be heard.
+  2. You can take your time.
+     Survivor: I appreciate that. I don't want to rush things.
+  3. We'll keep working together.
+     Survivor: That's what I was hoping you'd say.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_056]
+Category: Trust
+Availability: any
+Survivor: I hope we keep working well together.
+Player options:
+  1. I'm glad you told me.
+     Survivor: Thanks. It means something to be heard.
+  2. You can take your time.
+     Survivor: I appreciate that. I don't want to rush things.
+  3. We'll keep working together.
+     Survivor: That's what I was hoping you'd say.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_057]
+Category: Trust
+Availability: any
+Survivor: I noticed you came back like you said you would.
+Player options:
+  1. I'm glad you told me.
+     Survivor: Thanks. It means something to be heard.
+  2. You can take your time.
+     Survivor: I appreciate that. I don't want to rush things.
+  3. We'll keep working together.
+     Survivor: That's what I was hoping you'd say.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_058]
+Category: Trust
+Availability: any
+Survivor: I don't feel like a stranger here anymore.
+Player options:
+  1. I'm glad you told me.
+     Survivor: Thanks. It means something to be heard.
+  2. You can take your time.
+     Survivor: I appreciate that. I don't want to rush things.
+  3. We'll keep working together.
+     Survivor: That's what I was hoping you'd say.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_059]
+Category: Trust
+Availability: any
+Survivor: I wanted to thank you for being patient with me.
+Player options:
+  1. I'm glad you told me.
+     Survivor: Thanks. It means something to be heard.
+  2. You can take your time.
+     Survivor: I appreciate that. I don't want to rush things.
+  3. We'll keep working together.
+     Survivor: That's what I was hoping you'd say.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_060]
+Category: Trust
+Availability: any
+Survivor: I think I can rely on you.
+Player options:
+  1. I'm glad you told me.
+     Survivor: Thanks. It means something to be heard.
+  2. You can take your time.
+     Survivor: I appreciate that. I don't want to rush things.
+  3. We'll keep working together.
+     Survivor: That's what I was hoping you'd say.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_061]
+Category: Threat warning
+Availability: any
+Survivor: I heard something moving nearby.
+Player options:
+  1. Which direction?
+     Survivor: I think it came from nearby. Stay alert.
+  2. Let's take another route.
+     Survivor: Agreed. There's no reason to take unnecessary risks.
+  3. I'll check carefully.
+     Survivor: Be careful. Don't go farther than you need to.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_062]
+Category: Threat warning
+Availability: any
+Survivor: I don't like how exposed this road is.
+Player options:
+  1. Which direction?
+     Survivor: I think it came from nearby. Stay alert.
+  2. Let's take another route.
+     Survivor: Agreed. There's no reason to take unnecessary risks.
+  3. I'll check carefully.
+     Survivor: Be careful. Don't go farther than you need to.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_063]
+Category: Threat warning
+Availability: any
+Survivor: Something about this place feels wrong.
+Player options:
+  1. Which direction?
+     Survivor: I think it came from nearby. Stay alert.
+  2. Let's take another route.
+     Survivor: Agreed. There's no reason to take unnecessary risks.
+  3. I'll check carefully.
+     Survivor: Be careful. Don't go farther than you need to.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_064]
+Category: Threat warning
+Availability: any
+Survivor: I think we should avoid that building.
+Player options:
+  1. Which direction?
+     Survivor: I think it came from nearby. Stay alert.
+  2. Let's take another route.
+     Survivor: Agreed. There's no reason to take unnecessary risks.
+  3. I'll check carefully.
+     Survivor: Be careful. Don't go farther than you need to.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_065]
+Category: Threat warning
+Availability: any
+Survivor: The area ahead looks too quiet.
+Player options:
+  1. Which direction?
+     Survivor: I think it came from nearby. Stay alert.
+  2. Let's take another route.
+     Survivor: Agreed. There's no reason to take unnecessary risks.
+  3. I'll check carefully.
+     Survivor: Be careful. Don't go farther than you need to.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_066]
+Category: Threat warning
+Availability: any
+Survivor: I heard a noise behind us.
+Player options:
+  1. Which direction?
+     Survivor: I think it came from nearby. Stay alert.
+  2. Let's take another route.
+     Survivor: Agreed. There's no reason to take unnecessary risks.
+  3. I'll check carefully.
+     Survivor: Be careful. Don't go farther than you need to.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_067]
+Category: Threat warning
+Availability: any
+Survivor: We shouldn't stay here much longer.
+Player options:
+  1. Which direction?
+     Survivor: I think it came from nearby. Stay alert.
+  2. Let's take another route.
+     Survivor: Agreed. There's no reason to take unnecessary risks.
+  3. I'll check carefully.
+     Survivor: Be careful. Don't go farther than you need to.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_068]
+Category: Threat warning
+Availability: any
+Survivor: I saw movement near the trees.
+Player options:
+  1. Which direction?
+     Survivor: I think it came from nearby. Stay alert.
+  2. Let's take another route.
+     Survivor: Agreed. There's no reason to take unnecessary risks.
+  3. I'll check carefully.
+     Survivor: Be careful. Don't go farther than you need to.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_069]
+Category: Threat warning
+Availability: any
+Survivor: We should keep the doors closed.
+Player options:
+  1. Which direction?
+     Survivor: I think it came from nearby. Stay alert.
+  2. Let's take another route.
+     Survivor: Agreed. There's no reason to take unnecessary risks.
+  3. I'll check carefully.
+     Survivor: Be careful. Don't go farther than you need to.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_070]
+Category: Threat warning
+Availability: any
+Survivor: I don't think we should make much noise here.
+Player options:
+  1. Which direction?
+     Survivor: I think it came from nearby. Stay alert.
+  2. Let's take another route.
+     Survivor: Agreed. There's no reason to take unnecessary risks.
+  3. I'll check carefully.
+     Survivor: Be careful. Don't go farther than you need to.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_071]
+Category: Injury and rest
+Availability: any
+Survivor: I've been feeling worn out lately.
+Player options:
+  1. We should take a break.
+     Survivor: I'd appreciate that. Even a short rest would help.
+  2. Can you keep going?
+     Survivor: For a while, yes. I'll tell you if I need to stop.
+  3. Let's find somewhere safe.
+     Survivor: That sounds better than stopping out in the open.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_072]
+Category: Injury and rest
+Availability: any
+Survivor: I could use a quiet place to sit.
+Player options:
+  1. We should take a break.
+     Survivor: I'd appreciate that. Even a short rest would help.
+  2. Can you keep going?
+     Survivor: For a while, yes. I'll tell you if I need to stop.
+  3. Let's find somewhere safe.
+     Survivor: That sounds better than stopping out in the open.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_073]
+Category: Injury and rest
+Availability: any
+Survivor: I don't think I should carry anything heavy today.
+Player options:
+  1. We should take a break.
+     Survivor: I'd appreciate that. Even a short rest would help.
+  2. Can you keep going?
+     Survivor: For a while, yes. I'll tell you if I need to stop.
+  3. Let's find somewhere safe.
+     Survivor: That sounds better than stopping out in the open.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_074]
+Category: Injury and rest
+Availability: any
+Survivor: I need a moment before we continue.
+Player options:
+  1. We should take a break.
+     Survivor: I'd appreciate that. Even a short rest would help.
+  2. Can you keep going?
+     Survivor: For a while, yes. I'll tell you if I need to stop.
+  3. Let's find somewhere safe.
+     Survivor: That sounds better than stopping out in the open.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_075]
+Category: Injury and rest
+Availability: any
+Survivor: I haven't been sleeping very well.
+Player options:
+  1. We should take a break.
+     Survivor: I'd appreciate that. Even a short rest would help.
+  2. Can you keep going?
+     Survivor: For a while, yes. I'll tell you if I need to stop.
+  3. Let's find somewhere safe.
+     Survivor: That sounds better than stopping out in the open.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_076]
+Category: Injury and rest
+Availability: any
+Survivor: I think I overdid it today.
+Player options:
+  1. We should take a break.
+     Survivor: I'd appreciate that. Even a short rest would help.
+  2. Can you keep going?
+     Survivor: For a while, yes. I'll tell you if I need to stop.
+  3. Let's find somewhere safe.
+     Survivor: That sounds better than stopping out in the open.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_077]
+Category: Injury and rest
+Availability: any
+Survivor: Do we have a safe place to rest tonight?
+Player options:
+  1. We should take a break.
+     Survivor: I'd appreciate that. Even a short rest would help.
+  2. Can you keep going?
+     Survivor: For a while, yes. I'll tell you if I need to stop.
+  3. Let's find somewhere safe.
+     Survivor: That sounds better than stopping out in the open.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_078]
+Category: Injury and rest
+Availability: any
+Survivor: I could use some water.
+Player options:
+  1. We should take a break.
+     Survivor: I'd appreciate that. Even a short rest would help.
+  2. Can you keep going?
+     Survivor: For a while, yes. I'll tell you if I need to stop.
+  3. Let's find somewhere safe.
+     Survivor: That sounds better than stopping out in the open.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_079]
+Category: Injury and rest
+Availability: any
+Survivor: I don't want anyone worrying about me.
+Player options:
+  1. We should take a break.
+     Survivor: I'd appreciate that. Even a short rest would help.
+  2. Can you keep going?
+     Survivor: For a while, yes. I'll tell you if I need to stop.
+  3. Let's find somewhere safe.
+     Survivor: That sounds better than stopping out in the open.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_080]
+Category: Injury and rest
+Availability: any
+Survivor: A proper bed sounds wonderful right now.
+Player options:
+  1. We should take a break.
+     Survivor: I'd appreciate that. Even a short rest would help.
+  2. Can you keep going?
+     Survivor: For a while, yes. I'll tell you if I need to stop.
+  3. Let's find somewhere safe.
+     Survivor: That sounds better than stopping out in the open.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_081]
+Category: Group matters
+Availability: recruited
+Survivor: I think we should check on the others.
+Player options:
+  1. Let's talk to everyone.
+     Survivor: Good idea. We should make sure everyone is heard.
+  2. I'll handle it.
+     Survivor: Thanks. Let me know if you need help.
+  3. We can decide together.
+     Survivor: I like that. Everyone should have a say.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_082]
+Category: Group matters
+Availability: recruited
+Survivor: We haven't all traveled together in a while.
+Player options:
+  1. Let's talk to everyone.
+     Survivor: Good idea. We should make sure everyone is heard.
+  2. I'll handle it.
+     Survivor: Thanks. Let me know if you need help.
+  3. We can decide together.
+     Survivor: I like that. Everyone should have a say.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_083]
+Category: Group matters
+Availability: recruited
+Survivor: I think two people in the group disagree about the plan.
+Player options:
+  1. Let's talk to everyone.
+     Survivor: Good idea. We should make sure everyone is heard.
+  2. I'll handle it.
+     Survivor: Thanks. Let me know if you need help.
+  3. We can decide together.
+     Survivor: I like that. Everyone should have a say.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_084]
+Category: Group matters
+Availability: recruited
+Survivor: Someone has been keeping to themselves lately.
+Player options:
+  1. Let's talk to everyone.
+     Survivor: Good idea. We should make sure everyone is heard.
+  2. I'll handle it.
+     Survivor: Thanks. Let me know if you need help.
+  3. We can decide together.
+     Survivor: I like that. Everyone should have a say.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_085]
+Category: Group matters
+Availability: recruited
+Survivor: We should decide who keeps watch tonight.
+Player options:
+  1. Let's talk to everyone.
+     Survivor: Good idea. We should make sure everyone is heard.
+  2. I'll handle it.
+     Survivor: Thanks. Let me know if you need help.
+  3. We can decide together.
+     Survivor: I like that. Everyone should have a say.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_086]
+Category: Group matters
+Availability: recruited
+Survivor: I think our camp could use a little organization.
+Player options:
+  1. Let's talk to everyone.
+     Survivor: Good idea. We should make sure everyone is heard.
+  2. I'll handle it.
+     Survivor: Thanks. Let me know if you need help.
+  3. We can decide together.
+     Survivor: I like that. Everyone should have a say.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_087]
+Category: Group matters
+Availability: recruited
+Survivor: I haven't spoken to everyone in a while.
+Player options:
+  1. Let's talk to everyone.
+     Survivor: Good idea. We should make sure everyone is heard.
+  2. I'll handle it.
+     Survivor: Thanks. Let me know if you need help.
+  3. We can decide together.
+     Survivor: I like that. Everyone should have a say.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_088]
+Category: Group matters
+Availability: recruited
+Survivor: I think we should keep a shared supply record.
+Player options:
+  1. Let's talk to everyone.
+     Survivor: Good idea. We should make sure everyone is heard.
+  2. I'll handle it.
+     Survivor: Thanks. Let me know if you need help.
+  3. We can decide together.
+     Survivor: I like that. Everyone should have a say.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_089]
+Category: Group matters
+Availability: recruited
+Survivor: Someone new might be looking for shelter nearby.
+Player options:
+  1. Let's talk to everyone.
+     Survivor: Good idea. We should make sure everyone is heard.
+  2. I'll handle it.
+     Survivor: Thanks. Let me know if you need help.
+  3. We can decide together.
+     Survivor: I like that. Everyone should have a say.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_090]
+Category: Group matters
+Availability: recruited
+Survivor: I like how everyone has started working together.
+Player options:
+  1. Let's talk to everyone.
+     Survivor: Good idea. We should make sure everyone is heard.
+  2. I'll handle it.
+     Survivor: Thanks. Let me know if you need help.
+  3. We can decide together.
+     Survivor: I like that. Everyone should have a say.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_091]
+Category: Farewell and return
+Availability: unrecruited
+Survivor: Are you leaving already?
+Player options:
+  1. I'll be back later.
+     Survivor: I'll keep that in mind. Take care out there.
+  2. Stay here for now.
+     Survivor: Alright. I'll keep watch and wait for you.
+  3. Let's move together.
+     Survivor: Sounds good. I'll stay close.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_092]
+Category: Farewell and return
+Availability: unrecruited
+Survivor: If you come back, I might have more to tell you.
+Player options:
+  1. I'll be back later.
+     Survivor: I'll keep that in mind. Take care out there.
+  2. Stay here for now.
+     Survivor: Alright. I'll keep watch and wait for you.
+  3. Let's move together.
+     Survivor: Sounds good. I'll stay close.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_093]
+Category: Farewell and return
+Availability: recruited
+Survivor: Are we heading out now?
+Player options:
+  1. I'll be back later.
+     Survivor: I'll keep that in mind. Take care out there.
+  2. Stay here for now.
+     Survivor: Alright. I'll keep watch and wait for you.
+  3. Let's move together.
+     Survivor: Sounds good. I'll stay close.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_094]
+Category: Farewell and return
+Availability: recruited
+Survivor: I'll be here when you get back.
+Player options:
+  1. I'll be back later.
+     Survivor: I'll keep that in mind. Take care out there.
+  2. Stay here for now.
+     Survivor: Alright. I'll keep watch and wait for you.
+  3. Let's move together.
+     Survivor: Sounds good. I'll stay close.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_095]
+Category: Farewell and return
+Availability: recruited
+Survivor: It's good to see you again.
+Player options:
+  1. I'll be back later.
+     Survivor: I'll keep that in mind. Take care out there.
+  2. Stay here for now.
+     Survivor: Alright. I'll keep watch and wait for you.
+  3. Let's move together.
+     Survivor: Sounds good. I'll stay close.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_096]
+Category: Farewell and return
+Availability: recruited
+Survivor: Ready whenever you are.
+Player options:
+  1. I'll be back later.
+     Survivor: I'll keep that in mind. Take care out there.
+  2. Stay here for now.
+     Survivor: Alright. I'll keep watch and wait for you.
+  3. Let's move together.
+     Survivor: Sounds good. I'll stay close.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_097]
+Category: Farewell and return
+Availability: recruited
+Survivor: I was starting to wonder when you'd return.
+Player options:
+  1. I'll be back later.
+     Survivor: I'll keep that in mind. Take care out there.
+  2. Stay here for now.
+     Survivor: Alright. I'll keep watch and wait for you.
+  3. Let's move together.
+     Survivor: Sounds good. I'll stay close.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_098]
+Category: Farewell and return
+Availability: recruited
+Survivor: Do you want to go over our plans before leaving?
+Player options:
+  1. I'll be back later.
+     Survivor: I'll keep that in mind. Take care out there.
+  2. Stay here for now.
+     Survivor: Alright. I'll keep watch and wait for you.
+  3. Let's move together.
+     Survivor: Sounds good. I'll stay close.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_099]
+Category: Farewell and return
+Availability: recruited
+Survivor: I'll keep the camp in order while you're away.
+Player options:
+  1. I'll be back later.
+     Survivor: I'll keep that in mind. Take care out there.
+  2. Stay here for now.
+     Survivor: Alright. I'll keep watch and wait for you.
+  3. Let's move together.
+     Survivor: Sounds good. I'll stay close.
+
+------------------------------------------------------------------------
+
+[DIALOGUE_100]
+Category: Farewell and return
+Availability: recruited
+Survivor: It's getting late. Should we stay here?
+Player options:
+  1. I'll be back later.
+     Survivor: I'll keep that in mind. Take care out there.
+  2. Stay here for now.
+     Survivor: Alright. I'll keep watch and wait for you.
+  3. Let's move together.
+     Survivor: Sounds good. I'll stay close.
+
+------------------------------------------------------------------------

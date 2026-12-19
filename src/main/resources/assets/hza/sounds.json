@@ -1,0 +1,10 @@
+{
+  "horde_howl": {
+    "sounds": [ { "name": "hza:horde_howl", "stream": false } ],
+    "subtitle": "subtitles.hza.horde_howl"
+  },
+  "blood_moon_howl": {
+    "sounds": [ { "name": "hza:blood_moon_howl", "stream": false } ],
+    "subtitle": "subtitles.hza.blood_moon_howl"
+  }
+}
